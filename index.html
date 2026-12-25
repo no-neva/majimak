@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAJIMAK — Private On-Device AI Studio for Android</title>
+  <meta name="description" content="MAJIMAK is an open-source, privacy-first on-device AI studio for Android built with Kotlin, Jetpack Compose, C++20 JNI, llama.cpp (ARMv8.2-A KleidiAI), and QuickJS-NG." />
+  <meta property="og:title" content="MAJIMAK — On-Device AI Studio for Android" />
+  <meta property="og:description" content="Run local GGUF LLMs, smart agents, web search, QuickJS sandboxes, native LaTeX, and live HTML artifacts on 4 GB Android phones." />
+  <meta property="og:image" content="assets/hero-dark.webp" />
+  <meta name="theme-color" content="#0f0710" id="theme-color-meta" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-a" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-b" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <nav class="nav-inner glass-pill">
+      <a class="brand" href="#top" aria-label="MAJIMAK home">
+        <img src="assets/icon.png" alt="MAJIMAK crystal heart icon" width="32" height="32" />
+        <span>MAJIMAK</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Preview</a>
+        <a href="#specs">Specs</a>
+        <a href="#download">Download</a>
+      </div>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">
+        <span class="icon-sun" aria-hidden="true">☀</span>
+        <span class="icon-moon" aria-hidden="true">☾</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-dark.webp" alt="" class="hero-bg hero-bg-dark" />
+        <img src="assets/hero-light.webp" alt="" class="hero-bg hero-bg-light" />
+        <div class="hero-vignette"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow glass-chip">
+            <span class="dot"></span>
+            <span>Signed Release · arm64-v8a</span>
+          </div>
+          <h1>
+            Local AI that feels <span class="gradient-text">alive</span> on 4 GB phones.
+          </h1>
+          <p class="hero-lead">
+            A privacy-first Android AI studio powered by <strong>llama.cpp</strong> (ARMv8.2-A KleidiAI) and process-isolated <strong>QuickJS-NG</strong> — wrapped in crystal-glass Jetpack Compose UI with native Canvas LaTeX, smart agents, and offline Live Artifacts.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" data-release-link href="#download">
+              <span>Download APK</span>
+              <span class="btn-meta">10.54 MB</span>
+            </a>
+            <a class="btn btn-ghost" href="#specs">
+              <span>Checksums &amp; Specs</span>
+            </a>
+          </div>
+
+          <dl class="hero-stats">
+            <div class="stat-pill glass-card-sm">
+              <dt>APK Size</dt>
+              <dd>10.5 MB</dd>
+            </div>
+            <div class="stat-pill glass-card-sm">
+              <dt>Page Align</dt>
+              <dd>16 KB</dd>
+            </div>
+            <div class="stat-pill glass-card-sm">
+              <dt>Signing</dt>
+              <dd>RSA 4096</dd>
+            </div>
+            <div class="stat-pill glass-card-sm">
+              <dt>Min Android</dt>
+              <dd>8.0+</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="phone-frame phone-hero">
+            <img src="assets/shot-chat-dark.png" alt="MAJIMAK chat screen in dark theme" class="shot-dark" />
+            <img src="assets/shot-chat-light.png" alt="MAJIMAK chat screen in light theme" class="shot-light" />
+          </div>
+          <img src="assets/logo.webp" alt="" class="floating-prism" aria-hidden="true" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Architecture</span>
+          <h2>Engineered for real-world Android silicon</h2>
+          <p>Zero cloud lock-in, zero telemetry bloat, and tuned specifically for low-RAM devices like the Unisoc T616 (TECNO KL4).</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="glass-card feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>ARMv8.2-A KleidiAI Engine</h3>
+            <p>Compiled with <code>-march=armv8.2-a+dotprod+fp16</code>, <code>GGML_CPU_REPACK</code>, <code>poll=0</code> low-priority threadpools, <code>posix_fadvise</code> readahead, and runtime <code>asimddp</code>/<code>asimdhp</code> CPU feature verification.</p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <div class="feature-icon">🧠</div>
+            <h3>Built-in Model Vault</h3>
+            <p>Ships tuned for compact frontier GGUFs like <strong>Ternary Bonsai 2 (2B, Q2_0)</strong> and <strong>Qwen 3.5 Artemis</strong> — with Hugging Face Hub search and local <code>.gguf</code> import.</p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <div class="feature-icon">🛡</div>
+            <h3>Isolated QuickJS Sandbox</h3>
+            <p>Agent JavaScript runs inside a strict <code>android:isolatedProcess</code> (<code>:sandbox</code>, no in-process fallback) with timeout enforcement and a 24 MB heap cap.</p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <div class="feature-icon">🌐</div>
+            <h3>Smart Agent &amp; Web Search</h3>
+            <p>Zero-latency intent gate keeps regular chat fast while invoking parallel-raced headless web search with frosted Source Cards or QuickJS execution only when needed.</p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <div class="feature-icon">∑</div>
+            <h3>Editorial Markdown &amp; LaTeX</h3>
+            <p>Full native Compose rendering for headings, hairlines, hanging lists, blockquotes, syntax-highlighted code, and Canvas LaTeX fractions &amp; radicals with tap-to-copy TeX.</p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <div class="feature-icon">✨</div>
+            <h3>Offline Live Artifacts</h3>
+            <p>Preview generated HTML/SVG mini-apps straight in chat with mobile viewport fitting, zoom controls, reload button, blocked external navigation, and network access locked off.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots -->
+    <section id="screenshots" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Preview</span>
+          <h2>Liminal Pink × Obsidian Velvet</h2>
+          <p>Captured on a 4 GB TECNO KL4. Tap any screenshot to inspect it full-size.</p>
+        </div>
+
+        <div class="gallery">
+          <figure class="shot-card glass-card">
+            <button type="button" class="shot-btn" data-full="assets/shot-chat-light.png" data-caption="Chat — Light Theme (Liminal Pink)">
+              <img src="assets/shot-chat-light.png" alt="MAJIMAK chat interface in light theme" loading="lazy" />
+            </button>
+            <figcaption><strong>Chat · Light</strong><span>Frutiger Aero crystal pills</span></figcaption>
+          </figure>
+
+          <figure class="shot-card glass-card">
+            <button type="button" class="shot-btn" data-full="assets/shot-chat-dark.png" data-caption="Chat — Dark Theme (Obsidian Velvet)">
+              <img src="assets/shot-chat-dark.png" alt="MAJIMAK chat interface in dark theme" loading="lazy" />
+            </button>
+            <figcaption><strong>Chat · Dark</strong><span>1-tap theme toggle</span></figcaption>
+          </figure>
+
+          <figure class="shot-card glass-card">
+            <button type="button" class="shot-btn" data-full="assets/shot-vault.png" data-caption="Model Vault &amp; Hugging Face Catalog">
+              <img src="assets/shot-vault.png" alt="MAJIMAK model vault and curated GGUF catalog" loading="lazy" />
+            </button>
+            <figcaption><strong>Model Vault</strong><span>Safe LMK fit scoring</span></figcaption>
+          </figure>
+
+          <figure class="shot-card glass-card">
+            <button type="button" class="shot-btn" data-full="assets/shot-tuner.png" data-caption="Tuner — KV Quantization &amp; Sampling Sliders">
+              <img src="assets/shot-tuner.png" alt="MAJIMAK inference tuner controls" loading="lazy" />
+            </button>
+            <figcaption><strong>Tuner</strong><span>K8_V4 · FlashAttention · Haptics</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Specs -->
+    <section id="specs" class="section">
+      <div class="container specs-layout">
+        <div class="glass-card specs-card">
+          <div class="section-kicker">Build Verification</div>
+          <h2>Release Specs</h2>
+          <p class="specs-note">Verified with <code>apksigner</code>, <code>zipalign -c -P 16 4</code>, and <code>aapt2</code>.</p>
+          <table class="specs-table">
+            <tbody>
+              <tr><th>Package ID</th><td><code>dev.majimak.ai</code></td></tr>
+              <tr><th>Target ABI</th><td><code>arm64-v8a</code> (ARMv8.2-A <code>+dotprod +fp16</code>)</td></tr>
+              <tr><th>Android SDK</th><td><code>minSdk 26</code> · <code>targetSdk 35</code></td></tr>
+              <tr><th>Native Stack</th><td><code>llama.cpp b12658</code> · <code>QuickJS-NG v0.18.0</code></td></tr>
+              <tr><th>Alignment</th><td>16 KB ELF &amp; zipalign verified</td></tr>
+              <tr><th>Signature</th><td>RSA 4096-bit · APK Signature Scheme v2 + v3</td></tr>
+              <tr><th>Manifest Flags</th><td>No <code>testOnly</code> · No <code>debuggable</code></td></tr>
+              <tr><th>Release Shrink</th><td>R8 minification + resource shrinking</td></tr>
+              <tr><th>APK Size</th><td><code>10.54 MB</code> (<code>11,047,833</code> bytes)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="glass-card checksum-card">
+          <div class="section-kicker">Integrity</div>
+          <h2>Checksums &amp; Install</h2>
+          <div class="hash-block">
+            <div class="hash-label">
+              <span>APK SHA-256</span>
+              <button type="button" class="copy-btn" data-copy="28cd527de1efdc73e894c99e782c0c2db02f1f4d401c4103a3126c0b63771dca">Copy</button>
+            </div>
+            <code>28cd527de1efdc73e894c99e782c0c2db02f1f4d401c4103a3126c0b63771dca</code>
+          </div>
+          <div class="hash-block">
+            <div class="hash-label">
+              <span>Signing Cert SHA-256</span>
+              <button type="button" class="copy-btn" data-copy="4943ca4903d9f16389f8f33516ee813c89b9807afb92208c73dd622a4295f371">Copy</button>
+            </div>
+            <code>4943ca4903d9f16389f8f33516ee813c89b9807afb92208c73dd622a4295f371</code>
+          </div>
+          <div class="hash-block">
+            <div class="hash-label">
+              <span>Install via ADB</span>
+              <button type="button" class="copy-btn" data-copy="adb install -r majimak-arm64-release-signed.apk">Copy</button>
+            </div>
+            <code>adb install -r majimak-arm64-release-signed.apk</code>
+          </div>
+          <p class="tiny-note">
+            Verify locally: <code>sha256sum majimak-arm64-release-signed.apk</code>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download CTA -->
+    <section id="download" class="section">
+      <div class="container">
+        <div class="cta-card glass-card">
+          <img src="assets/hero-dark.webp" alt="" class="cta-bg hero-bg-dark" aria-hidden="true" />
+          <img src="assets/hero-light.webp" alt="" class="cta-bg hero-bg-light" aria-hidden="true" />
+          <div class="cta-overlay" aria-hidden="true"></div>
+          <div class="cta-content">
+            <img src="assets/icon.png" alt="MAJIMAK icon" class="cta-icon" width="72" height="72" />
+            <h2>Get MAJIMAK</h2>
+            <p>Signed, 16 KB aligned, sideload-ready <code>arm64-v8a</code> APK. Bring your own GGUF or grab a compact model straight from the in-app Vault.</p>
+            <div class="hero-actions center">
+              <a class="btn btn-primary" data-release-link href="https://github.com/no-neva/majimak/releases/latest">
+                <span>Download Signed APK</span>
+                <span class="btn-meta">10.54 MB</span>
+              </a>
+              <a class="btn btn-ghost" data-repo-link href="https://github.com/no-neva/majimak">
+                <span>Source on GitHub</span>
+              </a>
+            </div>
+            <p class="config-hint" id="configHint" hidden>
+              Replace <code>YOUR_USERNAME</code> in <code>app.js</code> to activate your live GitHub &amp; Release links.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand-sm">
+        <img src="assets/icon.png" alt="" width="20" height="20" />
+        <span>MAJIMAK · <code>dev.majimak.ai</code></span>
+      </div>
+      <p>Built with Kotlin, Jetpack Compose, llama.cpp &amp; QuickJS-NG.</p>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close preview">✕</button>
+    <figure class="lightbox-body">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
